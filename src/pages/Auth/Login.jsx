@@ -1,104 +1,167 @@
 import React, { useState } from "react";
-import axios from "axios";
 
 const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [theme, setTheme] = useState("dark");
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
     setLoading(true);
+    setError("");
+    setSuccess("");
 
     try {
-      const { data } = await axios.post("/api/auth/login", {
-        email,
-        password,
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
       });
 
-      if (data.success) {
-        // Save token to localStorage
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("role", data.role);
-        localStorage.setItem("user", JSON.stringify(data.user));
+      const data = await res.json();
 
-        alert(`Welcome ${data.user.name}! Role: ${data.role}`);
-        // redirect based on role
-        if (data.role === "admin") {
-          window.location.href = "/admin/dashboard";
-        } else {
-          window.location.href = "/user/dashboard";
-        }
+      if (res.ok && data.success) {
+        setSuccess("Login successful!");
+      } else {
+        setError(data.message || "Invalid credentials");
       }
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
+      setError("Server not responding. Try again later.");
     } finally {
       setLoading(false);
     }
   };
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    document.documentElement.classList.toggle("dark");
+  };
+
   return (
-    <div className="login-container" style={styles.container}>
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit} style={styles.form}>
-        <input
-          type="email"
-          placeholder="Enter email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          style={styles.input}
-        />
-        <input
-          type="password"
-          placeholder="Enter password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          style={styles.input}
-        />
-        <button type="submit" disabled={loading} style={styles.button}>
-          {loading ? "Logging in..." : "Login"}
-        </button>
-        {error && <p style={styles.error}>{error}</p>}
-      </form>
+    <div
+      className={`min-h-screen flex items-center justify-center transition-colors duration-300 ${
+        theme === "light" ? "bg-gray-100" : "bg-gray-900"
+      }`}
+    >
+      <div
+        className={`w-full max-w-md p-8 rounded-2xl shadow-lg ${
+          theme === "light" ? "bg-white" : "bg-gray-800"
+        }`}
+      >
+        {/* Header */}
+        <div className="flex justify-between items-center mb-6">
+          <h1
+            className={`text-2xl font-bold ${
+              theme === "light" ? "text-blue-600" : "text-blue-400"
+            }`}
+          >
+            CRM Login
+          </h1>
+          <button
+            onClick={toggleTheme}
+            className={`px-3 py-1 rounded-md text-sm border ${
+              theme === "light"
+                ? "border-gray-300 text-gray-600 hover:bg-gray-200"
+                : "border-gray-600 text-gray-300 hover:bg-gray-700"
+            }`}
+          >
+            {theme === "light" ? "Dark" : "Light"} Mode
+          </button>
+        </div>
+
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label
+              className={`block mb-1 text-sm ${
+                theme === "light" ? "text-gray-700" : "text-gray-300"
+              }`}
+            >
+              Email
+            </label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                theme === "light"
+                  ? "bg-white border-gray-300 text-gray-900"
+                  : "bg-gray-700 border-gray-600 text-gray-100"
+              }`}
+            />
+          </div>
+
+          <div>
+            <label
+              className={`block mb-1 text-sm ${
+                theme === "light" ? "text-gray-700" : "text-gray-300"
+              }`}
+            >
+              Password
+            </label>
+            <input
+              type="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                theme === "light"
+                  ? "bg-white border-gray-300 text-gray-900"
+                  : "bg-gray-700 border-gray-600 text-gray-100"
+              }`}
+            />
+          </div>
+
+          {/* Feedback */}
+          {error && <p className="text-red-500 text-sm">{error}</p>}
+          {success && <p className="text-green-500 text-sm">{success}</p>}
+
+          {/* Button */}
+          <button
+            type="submit"
+            disabled={loading}
+            className={`w-full py-2 mt-2 rounded-md text-white font-medium transition-colors duration-200 ${
+              loading
+                ? "bg-blue-300 cursor-not-allowed"
+                : "bg-blue-600 hover:bg-blue-700"
+            }`}
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </form>
+
+        <p
+          className={`text-sm text-center mt-4 ${
+            theme === "light" ? "text-gray-600" : "text-gray-400"
+          }`}
+        >
+          Don’t have an account?{" "}
+          <a href="/register" className="text-blue-500 hover:underline">
+            Register
+          </a>
+        </p>
+        <p
+  className={`text-sm text-center mt-2 ${
+    theme === "light" ? "text-gray-600" : "text-gray-400"
+  }`}
+>
+  Forgot your password?{" "}
+  <a href="/forgot-password" className="text-blue-500 hover:underline">
+    Reset it
+  </a>
+</p>
+      </div>
     </div>
   );
-};
-
-const styles = {
-  container: {
-    maxWidth: 400,
-    margin: "50px auto",
-    padding: 20,
-    border: "1px solid #ccc",
-    borderRadius: 10,
-    textAlign: "center",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 10,
-  },
-  input: {
-    padding: 10,
-    fontSize: 16,
-  },
-  button: {
-    padding: 10,
-    backgroundColor: "#007bff",
-    color: "#fff",
-    fontSize: 16,
-    border: "none",
-    borderRadius: 5,
-    cursor: "pointer",
-  },
-  error: {
-    color: "red",
-    marginTop: 10,
-  },
 };
 
 export default Login;
