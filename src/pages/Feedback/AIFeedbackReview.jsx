@@ -1,6 +1,6 @@
 // src/pages/CustomerFeedback.jsx
 import React, { useState } from "react";
-import { apiRequest } from "../utils/api";
+// import { apiRequest } from "../utils/api";
 
 const CustomerFeedback = () => {
   const [formData, setFormData] = useState({

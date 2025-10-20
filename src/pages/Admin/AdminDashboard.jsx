@@ -1,6 +1,13 @@
 // src/pages/AdminDashboard.jsx
 import React, { useEffect, useState } from "react";
 import { apiRequest } from "../utils/api";
+import AdminAnalytics from "./AdminAnalytics";
+import AdminFeedback from "./AdminFeedback";
+import AdminLeads from "./AdminLeads";
+import AdminSettings from "./AdminSettings";
+import AICallConfig from "./AICallConfig";
+import AIScriptBuilder from "./AIScriptBuilder";
+import UserManagement from "./UserManagement";
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState(null);
@@ -28,18 +35,29 @@ const AdminDashboard = () => {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {statCards.map((card, idx) => (
-        <div
-          key={idx}
-          className="bg-white p-6 rounded-lg shadow-md flex flex-col justify-center items-center hover:shadow-lg transition"
-        >
-          <p className="text-gray-500 font-medium">{card.title}</p>
-          <p className="text-3xl font-bold text-blue-700 mt-2">{card.value}</p>
-        </div>
-      ))}
-    </div>
+    // <div className="max-w-6xl mx-auto mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    //   {statCards.map((card, idx) => (
+    //     <div
+    //       key={idx}
+    //       className="bg-white p-6 rounded-lg shadow-md flex flex-col justify-center items-center hover:shadow-lg transition"
+    //     >
+    //       <p className="text-gray-500 font-medium">{card.title}</p>
+    //       <p className="text-3xl font-bold text-blue-700 mt-2">{card.value}</p>
+    //     </div>
+    //   ))}
+    // </div>
+<>
+<AdminAnalytics />
+<AdminFeedback />
+<AdminLeads />
+<AdminSettings />
+<AICallConfig />
+<AIScriptBuilder />
+<UserManagement />
+</>
+    
   );
 };
 
 export default AdminDashboard;
+

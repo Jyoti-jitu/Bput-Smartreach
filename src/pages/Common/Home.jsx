@@ -2,7 +2,11 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../utils/api";
-import Loading from "../components/Loading";
+import Loading from "./Loading";
+import Settings from "./Settings";
+import Notifications from "./Notifications";
+import ActivityLogs from "./ActivityLogs";
+import Profile from "./Profile";
 
 const Home = () => {
   const [loading, setLoading] = useState(true);
@@ -31,9 +35,18 @@ const Home = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="flex justify-center items-center h-screen bg-gray-50 p-6">
+
+    <>
+    {/* <div className="flex justify-center items-center h-screen bg-gray-50 p-6">
       {error && <p className="text-red-600 text-lg">{error}</p>}
-    </div>
+    </div> */}
+    <Profile />
+    <Settings />
+    <Notifications />
+    <ActivityLogs />
+    
+    </>
+    
   );
 };
 

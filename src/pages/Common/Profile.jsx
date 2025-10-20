@@ -1,6 +1,6 @@
 // src/pages/Profile.jsx
 import React, { useEffect, useState } from "react";
-import { apiRequest } from "../utils/api";
+// import { apiRequest } from "../utils/api";
 
 const Profile = () => {
   const [profile, setProfile] = useState(null);

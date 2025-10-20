@@ -1,46 +1,54 @@
 // src/pages/AgentDashboard.jsx
 import React, { useEffect, useState } from "react";
 import { apiRequest } from "../utils/api";
+import AgentCallHistory from "./AgentCallHistory";
+import AgentFeedback from "./AgentFeedback";
+import AgentCallSummary from "./AgentCallSummary";
+import AgentCallInterface from "./AgentCallInterface";
+import AgentLeads from "./AgentLeads";
+import AgentNotifications from "./AgentNotifications";
 
 const AgentDashboard = () => {
-  const [stats, setStats] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  // const [stats, setStats] = useState(null);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState("");
 
-  useEffect(() => {
-    const fetchAgentStats = async () => {
-      setLoading(true);
-      const data = await apiRequest({
-        url: "/api/agent/dashboard",
-        method: "GET",
-      });
+  // useEffect(() => {
+  //   const fetchAgentStats = async () => {
+  //     setLoading(true);
+  //     const data = await apiRequest({
+  //       url: "/api/agent/dashboard",
+  //       method: "GET",
+  //     });
 
-      if (data && data.assignedLeads !== undefined) {
-        setStats(data);
-      } else {
-        setError("Failed to load agent dashboard data.");
-      }
+  //     if (data && data.assignedLeads !== undefined) {
+  //       setStats(data);
+  //     } else {
+  //       setError("Failed to load agent dashboard data.");
+  //     }
 
-      setLoading(false);
-    };
+  //     setLoading(false);
+  //   };
 
-    fetchAgentStats();
-  }, []);
+  //   fetchAgentStats();
+  // }, []);
 
-  if (loading)
-    return <p className="text-center mt-10 text-gray-600">Loading dashboard...</p>;
+  // if (loading)
+  //   return <p className="text-center mt-10 text-gray-600">Loading dashboard...</p>;
 
-  if (error)
-    return <p className="text-center mt-10 text-red-600">{error}</p>;
+  // if (error)
+  //   return <p className="text-center mt-10 text-red-600">{error}</p>;
 
-  const cards = [
-    { title: "Assigned Leads", value: stats.assignedLeads },
-    { title: "Calls Made Today", value: stats.callsMadeToday },
-    { title: "Positive Feedback", value: stats.positiveFeedback },
-  ];
+  // const cards = [
+  //   { title: "Assigned Leads", value: stats.assignedLeads },
+  //   { title: "Calls Made Today", value: stats.callsMadeToday },
+  //   { title: "Positive Feedback", value: stats.positiveFeedback },
+  // ];
 
   return (
-    <div className="max-w-5xl mx-auto mt-6">
+  <>
+  
+    {/* <div className="max-w-5xl mx-auto mt-6">
       <h2 className="text-2xl font-semibold text-blue-700 mb-6">
         Agent Dashboard
       </h2>
@@ -56,7 +64,18 @@ const AgentDashboard = () => {
           </div>
         ))}
       </div>
-    </div>
+    </div> */}
+
+
+
+
+    <AgentCallHistory />
+    <AgentFeedback />
+    <AgentCallSummary />
+    <AgentCallInterface />
+    <AgentLeads />
+    <AgentNotifications />
+  </>
   );
 };
 
